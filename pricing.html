@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Pricing — VERA</title>
+<link rel="stylesheet" href="style.css"/>
+<style>
+.pricing-hero{padding:9rem 0 4rem;background:var(--off-white);border-bottom:1px solid var(--gray-6);text-align:center;}
+.pricing-hero h1{max-width:600px;margin:0 auto 1rem;}
+.pricing-hero p{max-width:520px;margin:0 auto;font-size:1.1rem;}
+.toggle-wrap{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:2rem;}
+.toggle-label{font-size:0.9rem;font-weight:500;color:var(--gray-3);}
+.toggle-label.active{color:var(--navy);}
+.toggle{position:relative;width:48px;height:26px;cursor:pointer;}
+.toggle input{opacity:0;width:0;height:0;}
+.toggle-slider{position:absolute;inset:0;background:var(--blue);border-radius:999px;transition:var(--transition);}
+.toggle-slider::before{content:'';position:absolute;width:20px;height:20px;left:3px;top:3px;background:white;border-radius:50%;transition:var(--transition);}
+.toggle input:checked+.toggle-slider::before{transform:translateX(22px);}
+.save-badge{background:var(--green-light);color:var(--green);font-size:0.75rem;font-weight:700;padding:0.2rem 0.65rem;border-radius:999px;}
+
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;align-items:start;}
+.pricing-cards-wrap{max-width:1000px;margin:0 auto;}
+
+.addon-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;}
+.addon-card{padding:1.5rem;background:var(--white);border:1px solid var(--gray-6);border-radius:var(--radius-lg);text-align:center;transition:var(--transition);}
+.addon-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);}
+.addon-card .ac-icon{font-size:1.75rem;margin-bottom:0.75rem;display:block;}
+.addon-card .ac-name{font-family:'Plus Jakarta Sans';font-size:0.9rem;font-weight:700;color:var(--navy);margin-bottom:0.25rem;}
+.addon-card .ac-price{font-family:'Plus Jakarta Sans';font-size:1.1rem;font-weight:800;color:var(--blue);}
+.addon-card .ac-desc{font-size:0.78rem;color:var(--gray-4);margin-top:0.25rem;}
+
+.comp-wrap{overflow-x:auto;border:1px solid var(--gray-6);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);}
+
+@media(max-width:900px){.pricing-grid{grid-template-columns:1fr;max-width:420px;margin:0 auto;}.addon-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:600px){.addon-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><span class="nav-logo-dot"></span>VERA</a>
+    <ul class="nav-links">
+      <li><a href="how-it-works.html">How It Works</a></li>
+      <li><a href="for-businesses.html">For Businesses</a></li>
+      <li><a href="for-buyers.html">For Buyers</a></li>
+      <li><a href="trust-score.html">Trust Score</a></li>
+      <li><a href="pricing.html" class="active">Pricing</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="#" class="nav-signin">Sign In</a>
+      <a href="#" class="btn btn-primary btn-sm">Join VERA <span class="btn-icon">→</span></a>
+    </div>
+    <button class="nav-mobile-btn"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="pricing-hero">
+  <div class="container">
+    <div class="eyebrow reveal" style="justify-content:center">Pricing</div>
+    <h1 class="reveal" data-delay="1">Transparent pricing.<br>No surprises. No lock-in.</h1>
+    <p class="reveal" data-delay="2">Start free and upgrade when your business is ready. Every plan includes your verified Trust Profile and access to VERA Deal Rooms.</p>
+    <div class="toggle-wrap reveal" data-delay="3">
+      <span class="toggle-label active" id="monthly-lbl">Monthly</span>
+      <label class="toggle"><input type="checkbox" id="billing-toggle" onchange="toggleBilling()"/><span class="toggle-slider"></span></label>
+      <span class="toggle-label" id="annual-lbl">Annual <span class="save-badge">Save 30%</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING CARDS -->
+<section class="section-pad">
+  <div class="container">
+    <div class="pricing-cards-wrap">
+      <div class="pricing-grid">
+        <!-- FREE -->
+        <div class="pricing-card reveal" data-delay="1">
+          <div class="pricing-tier">Starter</div>
+          <div class="pricing-name">Free</div>
+          <div class="pricing-price"><span class="amount">$0</span><span class="period">/forever</span></div>
+          <div class="pricing-desc">Everything you need to establish your verified presence and start building trust.</div>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-features">
+            <li>Verified business profile</li>
+            <li>VERA Trust Passport (shareable link)</li>
+            <li>Basic identity verification</li>
+            <li>1 active Deal Room at a time</li>
+            <li>Escrow up to $5,000 per deal</li>
+            <li>Basic Trust Score (after 3 deals)</li>
+            <li>VERA directory listing</li>
+            <li class="muted">Advanced analytics</li>
+            <li class="muted">Unlimited Deal Rooms</li>
+            <li class="muted">API access</li>
+          </ul>
+          <a href="#" class="btn btn-secondary" style="width:100%;justify-content:center">Get Started Free</a>
+        </div>
+        <!-- PRO -->
+        <div class="pricing-card featured reveal" data-delay="2">
+          <div class="pricing-tier">Professional</div>
+          <div class="pricing-name">Pro</div>
+          <div class="pricing-price">
+            <span class="amount" id="pro-price">$29</span>
+            <span class="period" id="pro-period">/month</span>
+          </div>
+          <div class="pricing-desc">Full platform access for growing businesses that want their reputation working around the clock.</div>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-features">
+            <li>Everything in Starter</li>
+            <li>Unlimited active Deal Rooms</li>
+            <li>Escrow up to $250,000 per deal</li>
+            <li>Full Trust Score with all 6 factors</li>
+            <li>Advanced Trust Score analytics</li>
+            <li>Priority identity verification</li>
+            <li>Multi-country verification</li>
+            <li>VERA badge for website embed</li>
+            <li>PDF Trust Reports (10/month)</li>
+            <li>API access (read)</li>
+            <li>Priority support</li>
+          </ul>
+          <a href="#" class="btn btn-primary" style="width:100%;justify-content:center">Start 14-Day Free Trial <span class="btn-icon">→</span></a>
+        </div>
+        <!-- ENTERPRISE -->
+        <div class="pricing-card reveal" data-delay="3">
+          <div class="pricing-tier">Enterprise</div>
+          <div class="pricing-name">Enterprise</div>
+          <div class="pricing-price"><span class="amount">Custom</span></div>
+          <div class="pricing-desc">For procurement teams, financial institutions, and organizations verifying multiple vendors at scale.</div>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-features">
+            <li>Everything in Professional</li>
+            <li>Unlimited escrow value</li>
+            <li>Bulk vendor verification</li>
+            <li>Custom Trust Score models</li>
+            <li>Full API access (read + write)</li>
+            <li>White-label Trust Reports</li>
+            <li>Procurement team dashboard</li>
+            <li>SSO & role-based access</li>
+            <li>SOC 2 compliance</li>
+            <li>Dedicated account manager</li>
+            <li>SLA guarantees</li>
+          </ul>
+          <a href="contact.html" class="btn btn-navy" style="width:100%;justify-content:center">Contact Sales <span class="btn-icon">→</span></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADD-ONS -->
+    <div style="margin-top:4rem">
+      <div class="section-header centered">
+        <div class="eyebrow reveal">Transaction Fees</div>
+        <h3 class="reveal" data-delay="1">Pay only when you transact.</h3>
+        <p style="color:var(--gray-3);max-width:480px;margin:0.5rem auto 0;font-size:0.95rem" class="reveal" data-delay="2">These fees apply to actual escrow transactions through VERA Deal Rooms. No transaction, no fee.</p>
+      </div>
+      <div class="addon-grid">
+        <div class="addon-card reveal" data-delay="1">
+          <span class="ac-icon">🔒</span>
+          <div class="ac-name">Escrow Fee</div>
+          <div class="ac-price">1.5%</div>
+          <div class="ac-desc">Per deal value. Split equally between buyer and seller (0.75% each).</div>
+        </div>
+        <div class="addon-card reveal" data-delay="2">
+          <span class="ac-icon">📄</span>
+          <div class="ac-name">Verification Certificate</div>
+          <div class="ac-price">$49</div>
+          <div class="ac-desc">One-time. Shareable official verification certificate for external use.</div>
+        </div>
+        <div class="addon-card reveal" data-delay="3">
+          <span class="ac-icon">📊</span>
+          <div class="ac-name">Trust API Calls</div>
+          <div class="ac-price">$0.02</div>
+          <div class="ac-desc">Per API call. First 1,000 calls/month free on all paid plans.</div>
+        </div>
+        <div class="addon-card reveal" data-delay="4">
+          <span class="ac-icon">⚖️</span>
+          <div class="ac-name">Dispute Mediation</div>
+          <div class="ac-price">Free</div>
+          <div class="ac-desc">Standard mediation included on all plans. Complex cases handled at no extra cost.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FEATURE COMPARISON TABLE -->
+<section class="section-pad bg-off">
+  <div class="container">
+    <div class="section-header centered">
+      <div class="eyebrow reveal">Compare Plans</div>
+      <h2 class="reveal" data-delay="1">Everything side by side.</h2>
+    </div>
+    <div class="comp-wrap reveal" data-delay="1">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th style="text-align:left;min-width:220px">Feature</th>
+            <th>Starter</th>
+            <th class="vera-col">Professional</th>
+            <th>Enterprise</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="4" style="padding:0.75rem 1.25rem;background:var(--off-white);font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--gray-4)">Business Identity</td></tr>
+          <tr><td>Verified business profile</td><td><span class="check-yes">✓</span></td><td class="vera-col"><span class="vera-check">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>VERA Trust Passport</td><td><span class="check-yes">✓</span></td><td class="vera-col"><span class="vera-check">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>Multi-country verification</td><td><span class="check-no">—</span></td><td class="vera-col"><span class="vera-check">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>Website badge embed</td><td><span class="check-no">—</span></td><td class="vera-col"><span class="vera-check">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td colspan="4" style="padding:0.75rem 1.25rem;background:var(--off-white);font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--gray-4)">Deal Rooms & Escrow</td></tr>
+          <tr><td>Active Deal Rooms</td><td>1</td><td class="vera-col">Unlimited</td><td>Unlimited</td></tr>
+          <tr><td>Max escrow per deal</td><td>$5,000</td><td class="vera-col">$250,000</td><td>Unlimited</td></tr>
+          <tr><td>Milestone-based payments</td><td><span class="check-yes">✓</span></td><td class="vera-col"><span class="vera-check">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>Dispute mediation</td><td><span class="check-yes">✓</span></td><td class="vera-col"><span class="vera-check">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td colspan="4" style="padding:0.75rem 1.25rem;background:var(--off-white);font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--gray-4)">Trust Score</td></tr>
+          <tr><td>Basic Trust Score</td><td><span class="check-yes">✓</span></td><td class="vera-col"><span class="vera-check">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>Full 6-factor score</td><td><span class="check-no">—</span></td><td class="vera-col"><span class="vera-check">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>Score analytics dashboard</td><td><span class="check-no">—</span></td><td class="vera-col"><span class="vera-check">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>Custom scoring models</td><td><span class="check-no">—</span></td><td class="vera-col"><span class="check-no">—</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td colspan="4" style="padding:0.75rem 1.25rem;background:var(--off-white);font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--gray-4)">Enterprise</td></tr>
+          <tr><td>API access</td><td><span class="check-no">—</span></td><td class="vera-col"><span class="check-part">Read only</span></td><td>Full</td></tr>
+          <tr><td>Bulk vendor verification</td><td><span class="check-no">—</span></td><td class="vera-col"><span class="check-no">—</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>White-label reports</td><td><span class="check-no">—</span></td><td class="vera-col"><span class="check-no">—</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>SSO & compliance</td><td><span class="check-no">—</span></td><td class="vera-col"><span class="check-no">—</span></td><td><span class="check-yes">✓</span></td></tr>
+          <tr><td>Dedicated account manager</td><td><span class="check-no">—</span></td><td class="vera-col"><span class="check-no">—</span></td><td><span class="check-yes">✓</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FAQ -->
+<section class="section-pad">
+  <div class="container container-sm">
+    <div class="section-header centered">
+      <div class="eyebrow reveal">FAQ</div>
+      <h2 class="reveal" data-delay="1">Pricing questions answered.</h2>
+    </div>
+    <div class="reveal" data-delay="1">
+      <div class="faq-item">
+        <button class="faq-question">Is there a free trial for the Professional plan? <span class="faq-chevron">▾</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Yes. Professional comes with a 14-day free trial — no credit card required. You get full access to all Professional features during the trial. If you decide not to continue, you revert to the Starter free plan and keep your verified profile.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Can I cancel anytime? <span class="faq-chevron">▾</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Yes. No lock-in on monthly plans. Annual plans can be cancelled for a prorated refund within the first 30 days. After 30 days, annual plans run until the end of the billing period.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">What happens to my Trust Score if I downgrade? <span class="faq-chevron">▾</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Your Trust Score and verified history are permanent — they don't change with your plan level. You'll still appear in VERA search results. The only change is access to advanced analytics and unlimited Deal Rooms, which revert to Starter limits.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">How are escrow fees charged? <span class="faq-chevron">▾</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">The 1.5% escrow fee is split equally: 0.75% from the buyer's deposited funds and 0.75% deducted from the seller's released milestone payment. For a $10,000 deal: buyer deposits $10,075 (including their share), seller receives $9,925 per $10,000 of approved milestones.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Do you offer discounts for agencies or high-volume users? <span class="faq-chevron">▾</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Yes. Volume discounts are available for businesses running more than 20 Deal Rooms per month. Agency partnerships with reduced escrow fees are also available. Contact sales for a custom quote.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section-pad bg-off">
+  <div class="container">
+    <div class="cta-banner reveal">
+      <h2>Start building your verified<br>reputation today. For free.</h2>
+      <p>Join VERA free. No credit card. No commitment. Your first verified profile in under 20 minutes.</p>
+      <div class="cta-banner-actions">
+        <a href="#" class="btn btn-primary btn-lg">Join VERA Free <span class="btn-icon">→</span></a>
+        <a href="contact.html" class="btn btn-secondary btn-lg" style="color:white;border-color:rgba(255,255,255,0.2);background:rgba(255,255,255,0.08)">Talk to Sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="logo"><span style="color:var(--blue)">●</span> VERA</div><p>The global trust layer for business.</p></div>
+      <div class="footer-col"><h5>Product</h5><ul><li><a href="how-it-works.html">How It Works</a></li><li><a href="trust-score.html">Trust Score</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
+      <div class="footer-col"><h5>Solutions</h5><ul><li><a href="for-businesses.html">For Businesses</a></li><li><a href="for-buyers.html">For Buyers</a></li></ul></div>
+      <div class="footer-col"><h5>Company</h5><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><div>© 2025 VERA Technologies.</div><div class="footer-legal"><a href="#">Privacy</a><a href="#">Terms</a></div></div>
+  </div>
+</footer>
+<script src="nav.js"></script>
+<script>
+function toggleBilling(){
+  const annual=document.getElementById('billing-toggle').checked;
+  document.getElementById('pro-price').textContent=annual?'$20':'$29';
+  document.getElementById('pro-period').textContent=annual?'/month, billed annually':'/month';
+  document.getElementById('monthly-lbl').classList.toggle('active',!annual);
+  document.getElementById('annual-lbl').classList.toggle('active',annual);
+}
+</script>
+</body>
+</html>

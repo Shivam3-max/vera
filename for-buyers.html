@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>For Buyers — VERA</title>
+<link rel="stylesheet" href="style.css"/>
+<style>
+.buyer-hero{padding:9rem 0 5rem;background:var(--off-white);border-bottom:1px solid var(--gray-6);}
+.buyer-hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.search-ui{background:var(--white);border:1px solid var(--gray-6);border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow-xl);}
+.search-bar{display:flex;align-items:center;gap:0.75rem;padding:1rem 1.25rem;border-bottom:1px solid var(--gray-6);background:var(--white);}
+.search-bar-icon{font-size:1rem;color:var(--gray-4);}
+.search-bar input{flex:1;border:none;outline:none;font-family:'Inter';font-size:0.9rem;color:var(--navy);background:transparent;}
+.search-bar input::placeholder{color:var(--gray-4);}
+.search-btn{padding:0.5rem 1rem;background:var(--blue);color:var(--white);border:none;border-radius:6px;font-family:'Plus Jakarta Sans';font-size:0.82rem;font-weight:600;cursor:pointer;}
+.search-results{padding:1rem;}
+.search-result{display:flex;align-items:center;gap:1rem;padding:0.85rem 1rem;border-radius:var(--radius-md);margin-bottom:0.5rem;border:1px solid var(--gray-6);cursor:pointer;transition:var(--transition);}
+.search-result:hover{border-color:var(--blue-light-2);background:var(--blue-light);}
+.search-result:first-child{border-color:var(--blue);background:var(--blue-light);}
+.sr-avatar{width:40px;height:40px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.sr-info{flex:1;}
+.sr-name{font-family:'Plus Jakarta Sans';font-size:0.9rem;font-weight:700;color:var(--navy);}
+.sr-meta{font-size:0.75rem;color:var(--gray-4);}
+.sr-score{text-align:right;}
+.sr-score-num{font-family:'Plus Jakarta Sans';font-size:1.1rem;font-weight:800;color:var(--gold);}
+.sr-score-lbl{font-size:0.65rem;color:var(--gray-4);display:block;}
+.sr-badge{font-size:0.65rem;font-weight:700;padding:0.15rem 0.5rem;border-radius:999px;}
+.sr-elite{background:var(--gold-light);color:var(--gold);}
+.sr-good{background:var(--green-light);color:var(--green);}
+
+.risk-card{background:var(--white);border:1px solid var(--gray-6);border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow-lg);}
+.risk-header{background:var(--navy);padding:1.25rem 1.5rem;display:flex;align-items:center;justify-content:space-between;}
+.risk-header h4{color:var(--white);font-size:0.95rem;}
+.risk-body{padding:1.5rem;}
+.risk-score-row{display:flex;align-items:center;gap:1.25rem;padding:1.25rem;background:var(--off-white);border-radius:var(--radius-md);margin-bottom:1.25rem;}
+.risk-score-big{font-family:'Plus Jakarta Sans';font-size:3rem;font-weight:800;color:var(--gold);line-height:1;}
+.risk-score-right .risk-label{font-size:0.72rem;color:var(--gray-4);text-transform:uppercase;letter-spacing:0.08em;}
+.risk-score-right .risk-tier{font-family:'Plus Jakarta Sans';font-size:1rem;font-weight:700;color:var(--navy);}
+.risk-bar{background:var(--gray-7);border-radius:999px;height:6px;margin-top:0.5rem;overflow:hidden;}
+.risk-bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#22c55e,var(--gold));}
+.risk-factors{display:flex;flex-direction:column;gap:0.6rem;}
+.risk-factor{display:flex;align-items:center;gap:0.75rem;padding:0.75rem 1rem;background:var(--off-white);border-radius:var(--radius-sm);}
+.rf-icon{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;flex-shrink:0;}
+.rf-name{flex:1;font-size:0.82rem;font-weight:500;color:var(--gray-2);}
+.rf-val{font-family:'DM Mono';font-size:0.82rem;font-weight:500;}
+
+.protect-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;}
+.protect-card{padding:1.75rem;background:var(--white);border:1px solid var(--gray-6);border-radius:var(--radius-lg);border-top:3px solid var(--blue);transition:var(--transition);}
+.protect-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);}
+.protect-card .pc-icon{font-size:1.75rem;margin-bottom:1rem;display:block;}
+
+.enterprise-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+.enterprise-feat{display:flex;gap:1rem;padding:1.5rem;background:var(--white);border:1px solid var(--gray-6);border-radius:var(--radius-md);transition:var(--transition);}
+.enterprise-feat:hover{border-color:var(--blue-light-2);box-shadow:var(--shadow-md);}
+.ef-icon{width:44px;height:44px;background:var(--navy);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.ef-body h4{font-size:0.95rem;margin-bottom:0.3rem;}
+.ef-body p{font-size:0.82rem;}
+
+@media(max-width:900px){.buyer-hero-grid,.protect-grid,.enterprise-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><span class="nav-logo-dot"></span>VERA</a>
+    <ul class="nav-links">
+      <li><a href="how-it-works.html">How It Works</a></li>
+      <li><a href="for-businesses.html">For Businesses</a></li>
+      <li><a href="for-buyers.html" class="active">For Buyers</a></li>
+      <li><a href="trust-score.html">Trust Score</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="#" class="nav-signin">Sign In</a>
+      <a href="pricing.html" class="btn btn-primary btn-sm">Start Verifying <span class="btn-icon">→</span></a>
+    </div>
+    <button class="nav-mobile-btn"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="buyer-hero">
+  <div class="container">
+    <div class="buyer-hero-grid">
+      <div>
+        <div class="eyebrow reveal">For Buyers</div>
+        <h1 class="reveal" data-delay="1">Make the right call —<br><span class="highlight">before you make the call.</span></h1>
+        <p class="hero-sub reveal" data-delay="2">Stop spending weeks on due diligence that still leaves you guessing. VERA gives you instant, verified intelligence on any business — sourced from real transactions, not their website.</p>
+        <div class="hero-ctas reveal" data-delay="3">
+          <a href="pricing.html" class="btn btn-primary btn-lg">Start Verifying Vendors <span class="btn-icon">→</span></a>
+          <a href="#enterprise" class="btn btn-secondary btn-lg">Enterprise Solutions</a>
+        </div>
+        <p class="hero-note reveal" data-delay="4">Free vendor lookups included. No credit card required.</p>
+      </div>
+      <div class="reveal-right">
+        <div class="search-ui">
+          <div class="search-bar">
+            <span class="search-bar-icon">🔍</span>
+            <input type="text" placeholder="Search verified businesses..." value="Marketing agency Singapore"/>
+            <button class="search-btn">Search</button>
+          </div>
+          <div class="search-results">
+            <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--gray-4);margin-bottom:0.75rem">3 verified businesses found</div>
+            <div class="search-result">
+              <div class="sr-avatar" style="background:var(--blue-light)">🎯</div>
+              <div class="sr-info">
+                <div class="sr-name">Apex Digital Studio</div>
+                <div class="sr-meta">🌏 Singapore · 384 projects · 14 countries</div>
+              </div>
+              <div class="sr-score">
+                <div class="sr-score-num">924</div>
+                <span class="sr-score-lbl">Trust Score</span>
+                <div class="sr-badge sr-elite">Elite</div>
+              </div>
+            </div>
+            <div class="search-result">
+              <div class="sr-avatar" style="background:var(--gold-light)">💡</div>
+              <div class="sr-info">
+                <div class="sr-name">BrightPath Digital</div>
+                <div class="sr-meta">🌏 Singapore · 142 projects · 8 countries</div>
+              </div>
+              <div class="sr-score">
+                <div class="sr-score-num">867</div>
+                <span class="sr-score-lbl">Trust Score</span>
+                <div class="sr-badge sr-good">Excellent</div>
+              </div>
+            </div>
+            <div class="search-result">
+              <div class="sr-avatar" style="background:var(--green-light)">🚀</div>
+              <div class="sr-info">
+                <div class="sr-name">Velocity Creative Co.</div>
+                <div class="sr-meta">🌏 Singapore · 89 projects · 5 countries</div>
+              </div>
+              <div class="sr-score">
+                <div class="sr-score-num">811</div>
+                <span class="sr-score-lbl">Trust Score</span>
+                <div class="sr-badge sr-good">Excellent</div>
+              </div>
+            </div>
+            <div style="padding:0.75rem;background:var(--blue-light);border-radius:var(--radius-sm);margin-top:0.5rem;font-size:0.78rem;color:var(--blue);font-weight:500;text-align:center">
+              All scores verified from real transaction data · Not self-reported
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAIN POINTS -->
+<section class="section-pad">
+  <div class="container">
+    <div class="section-header centered">
+      <div class="eyebrow reveal">The Buyer's Problem</div>
+      <h2 class="reveal" data-delay="1">Every procurement mistake<br>starts with missing information.</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal" data-delay="1" style="border-left:3px solid var(--red)">
+        <div style="font-size:1.75rem;margin-bottom:0.75rem">💸</div>
+        <h4>You've been burned before</h4>
+        <p style="font-size:0.875rem;margin-top:0.5rem">A vendor looked great on paper. Professional website. Good reviews. Solid LinkedIn. Then they missed every deadline and disappeared. It cost you $80,000 and six months.</p>
+      </div>
+      <div class="card reveal" data-delay="2" style="border-left:3px solid var(--red)">
+        <div style="font-size:1.75rem;margin-bottom:0.75rem">⏳</div>
+        <h4>Due diligence takes too long</h4>
+        <p style="font-size:0.875rem;margin-top:0.5rem">Reference calls, document requests, background checks — three weeks before you can make a decision. And you still can't be sure. The process is broken.</p>
+      </div>
+      <div class="card reveal" data-delay="3" style="border-left:3px solid var(--red)">
+        <div style="font-size:1.75rem;margin-bottom:0.75rem">🌐</div>
+        <h4>Cross-border is a black box</h4>
+        <p style="font-size:0.875rem;margin-top:0.5rem">Working with a vendor in another country? You have almost zero reliable intelligence on whether they've actually delivered for clients like you before.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- HOW VERA HELPS BUYERS -->
+<section class="section-pad bg-off">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow reveal">How VERA Helps</div>
+      <h2 class="reveal" data-delay="1">Know exactly who you're dealing with<br>before you commit a single dollar.</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1.1fr;gap:5rem;align-items:center">
+      <div>
+        <div class="steps">
+          <div class="step active">
+            <div class="step-num">1</div>
+            <div class="step-body"><h4>Search any VERA-verified business</h4><p>Instantly see Trust Score, verified transaction history, delivery performance, client satisfaction, and payment behavior — all from real economic activity.</p></div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-body"><h4>Reduce due diligence from weeks to seconds</h4><p>A VERA profile replaces 80% of traditional vendor research. Everything that matters is already independently verified.</p></div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-body"><h4>Protect every deal with escrow</h4><p>Run the project through a VERA Deal Room. Funds held in escrow. Milestone-based release. Full protection for both parties.</p></div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-body"><h4>Build a trusted vendor network</h4><p>Every successful Deal Room adds to your vendor's Trust Score — and strengthens your own Buyer Reputation on the network.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="risk-card">
+          <div class="risk-header">
+            <h4>🔍 Vendor Risk Profile</h4>
+            <span style="font-size:0.72rem;color:rgba(255,255,255,0.5)">VERA Intelligence</span>
+          </div>
+          <div class="risk-body">
+            <div style="font-size:0.82rem;font-weight:600;color:var(--navy);margin-bottom:0.75rem">Apex Digital Studio · Singapore</div>
+            <div class="risk-score-row">
+              <div class="risk-score-big">924</div>
+              <div class="risk-score-right">
+                <div class="risk-label">Global Trust Score</div>
+                <div class="risk-tier">Elite · Top 3%</div>
+                <div class="risk-bar"><div class="risk-bar-fill" style="width:92.4%"></div></div>
+              </div>
+            </div>
+            <div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--gray-4);margin-bottom:0.6rem">Verified Performance Data</div>
+            <div class="risk-factors">
+              <div class="risk-factor">
+                <div class="rf-icon" style="background:var(--green-light);color:var(--green)">✓</div>
+                <span class="rf-name">On-Time Delivery Rate</span>
+                <span class="rf-val" style="color:var(--green)">97%</span>
+              </div>
+              <div class="risk-factor">
+                <div class="rf-icon" style="background:var(--blue-light);color:var(--blue)">★</div>
+                <span class="rf-name">Client Satisfaction</span>
+                <span class="rf-val" style="color:var(--blue)">4.9 / 5.0</span>
+              </div>
+              <div class="risk-factor">
+                <div class="rf-icon" style="background:var(--gold-light);color:var(--gold)">🔄</div>
+                <span class="rf-name">Repeat Business Rate</span>
+                <span class="rf-val" style="color:var(--gold)">68%</span>
+              </div>
+              <div class="risk-factor">
+                <div class="rf-icon" style="background:var(--green-light);color:var(--green)">💳</div>
+                <span class="rf-name">Payment Reliability</span>
+                <span class="rf-val" style="color:var(--green)">99.2%</span>
+              </div>
+              <div class="risk-factor">
+                <div class="rf-icon" style="background:var(--green-light);color:var(--green)">⚖️</div>
+                <span class="rf-name">Dispute Rate</span>
+                <span class="rf-val" style="color:var(--green)">0.3%</span>
+              </div>
+            </div>
+            <div style="margin-top:1rem;padding:0.85rem;background:var(--green-light);border-radius:var(--radius-sm);text-align:center">
+              <div style="font-size:0.82rem;font-weight:700;color:var(--green)">✓ Low Risk · Recommended for Procurement</div>
+              <div style="font-size:0.72rem;color:var(--green);margin-top:0.2rem">Based on 384 verified transactions · Updated in real time</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ESCROW PROTECTION -->
+<section class="section-pad">
+  <div class="container">
+    <div class="section-header centered">
+      <div class="eyebrow reveal">Buyer Protection</div>
+      <h2 class="reveal" data-delay="1">Every deal protected.<br>Every payment controlled by you.</h2>
+      <p class="sub reveal" data-delay="2">VERA's milestone-based escrow system means you only pay for work that's been delivered and approved — never upfront, never on faith.</p>
+    </div>
+    <div class="protect-grid">
+      <div class="protect-card reveal" data-delay="1">
+        <span class="pc-icon">🔒</span>
+        <h4>Funds Held in Escrow</h4>
+        <p style="font-size:0.875rem;margin-top:0.5rem">You deposit funds into VERA-held escrow at deal start. The vendor can see the money is there — you control when it moves.</p>
+      </div>
+      <div class="protect-card reveal" data-delay="2">
+        <span class="pc-icon">📋</span>
+        <h4>Approve Before You Pay</h4>
+        <p style="font-size:0.875rem;margin-top:0.5rem">Each milestone is released only after you approve the deliverable. 72-hour review window. You have full control of every payment.</p>
+      </div>
+      <div class="protect-card reveal" data-delay="3">
+        <span class="pc-icon">⚖️</span>
+        <h4>Dispute Resolution</h4>
+        <p style="font-size:0.875rem;margin-top:0.5rem">If a deliverable doesn't meet the agreed spec, raise a dispute. VERA mediates with an evidence-based review and 5-day resolution SLA.</p>
+      </div>
+      <div class="protect-card reveal" data-delay="4">
+        <span class="pc-icon">📊</span>
+        <h4>Full Audit Trail</h4>
+        <p style="font-size:0.875rem;margin-top:0.5rem">Every action, message, file submission, and payment is time-stamped and recorded. A complete, immutable audit trail for every deal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ENTERPRISE -->
+<section id="enterprise" class="section-pad bg-off">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow reveal">Enterprise</div>
+      <h2 class="reveal" data-delay="1">Built for procurement teams<br>that can't afford to get it wrong.</h2>
+      <p class="sub reveal" data-delay="2">When you're evaluating dozens of vendors, managing multi-million dollar contracts, and reporting to a board — you need verified intelligence at scale.</p>
+    </div>
+    <div class="enterprise-grid">
+      <div class="enterprise-feat reveal" data-delay="1">
+        <div class="ef-icon">🔎</div>
+        <div class="ef-body"><h4>Bulk Vendor Verification</h4><p>Evaluate your entire vendor panel at once. Get Trust Scores, risk flags, and verified performance data across hundreds of suppliers.</p></div>
+      </div>
+      <div class="enterprise-feat reveal" data-delay="2">
+        <div class="ef-icon">📡</div>
+        <div class="ef-body"><h4>Trust API Integration</h4><p>Embed VERA trust data directly into your procurement platform, ERP, or vendor management system via REST API.</p></div>
+      </div>
+      <div class="enterprise-feat reveal" data-delay="3">
+        <div class="ef-icon">📄</div>
+        <div class="ef-body"><h4>Verified Vendor Reports</h4><p>Generate audit-ready vendor trust reports for board presentations, compliance requirements, and internal procurement decisions.</p></div>
+      </div>
+      <div class="enterprise-feat reveal" data-delay="4">
+        <div class="ef-icon">🤝</div>
+        <div class="ef-body"><h4>Custom Risk Models</h4><p>Work with VERA to configure trust scoring weights that reflect your specific procurement risk criteria and industry standards.</p></div>
+      </div>
+      <div class="enterprise-feat reveal" data-delay="1">
+        <div class="ef-icon">🔐</div>
+        <div class="ef-body"><h4>SSO & Compliance</h4><p>Enterprise SSO, role-based access control, SOC 2 compliance, and full data residency options for regulated industries.</p></div>
+      </div>
+      <div class="enterprise-feat reveal" data-delay="2">
+        <div class="ef-icon">👤</div>
+        <div class="ef-body"><h4>Dedicated Account Management</h4><p>A dedicated VERA account manager for onboarding, vendor outreach support, and ongoing platform optimization.</p></div>
+      </div>
+    </div>
+    <div style="margin-top:2.5rem;text-align:center" class="reveal">
+      <a href="contact.html" class="btn btn-navy btn-lg">Talk to Enterprise Sales <span class="btn-icon">→</span></a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section-pad">
+  <div class="container">
+    <div class="cta-banner reveal">
+      <h2>Know before you commit.<br>Every time.</h2>
+      <p>Start verifying vendors on VERA today. Free lookups included. Enterprise plans available.</p>
+      <div class="cta-banner-actions">
+        <a href="pricing.html" class="btn btn-primary btn-lg">Start Verifying Free <span class="btn-icon">→</span></a>
+        <a href="contact.html" class="btn btn-secondary btn-lg" style="color:white;border-color:rgba(255,255,255,0.2);background:rgba(255,255,255,0.08)">Contact Enterprise Sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="logo"><span style="color:var(--blue)">●</span> VERA</div><p>The global trust layer for business.</p></div>
+      <div class="footer-col"><h5>Product</h5><ul><li><a href="how-it-works.html">How It Works</a></li><li><a href="trust-score.html">Trust Score</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
+      <div class="footer-col"><h5>Solutions</h5><ul><li><a href="for-businesses.html">For Businesses</a></li><li><a href="for-buyers.html">For Buyers</a></li></ul></div>
+      <div class="footer-col"><h5>Company</h5><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><div>© 2025 VERA Technologies.</div><div class="footer-legal"><a href="#">Privacy</a><a href="#">Terms</a></div></div>
+  </div>
+</footer>
+<script src="nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>About — VERA</title>
+<link rel="stylesheet" href="style.css"/>
+<style>
+.about-hero{padding:9rem 0 5rem;background:var(--navy);color:white;text-align:center;position:relative;overflow:hidden;}
+.about-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(0,87,255,0.18) 0%,transparent 70%);}
+.about-hero .eyebrow{color:var(--blue);justify-content:center;}
+.about-hero h1{color:white;max-width:680px;margin:0 auto 1rem;}
+.about-hero p{color:rgba(255,255,255,0.7);max-width:520px;margin:0 auto;font-size:1.1rem;}
+
+.origin-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.origin-visual{position:relative;}
+.origin-card{background:var(--white);border:1px solid var(--gray-6);border-radius:var(--radius-xl);padding:2rem;box-shadow:var(--shadow-lg);}
+.origin-card-header{display:flex;align-items:center;gap:0.75rem;margin-bottom:1.25rem;}
+.origin-card-title{font-family:'Plus Jakarta Sans';font-size:0.85rem;font-weight:700;color:var(--navy);}
+.timeline-item{display:flex;gap:1rem;margin-bottom:1.5rem;position:relative;}
+.timeline-item:last-child{margin-bottom:0;}
+.timeline-dot{width:10px;height:10px;border-radius:50%;background:var(--blue);flex-shrink:0;margin-top:5px;}
+.timeline-item.gold .timeline-dot{background:var(--gold);}
+.timeline-item.green .timeline-dot{background:var(--green);}
+.timeline-content .tl-date{font-size:0.72rem;font-weight:700;color:var(--gray-4);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.2rem;}
+.timeline-content .tl-text{font-size:0.88rem;color:var(--gray-2);}
+.timeline-line{position:absolute;left:4px;top:14px;bottom:-20px;width:2px;background:var(--gray-6);}
+.timeline-item:last-child .timeline-line{display:none;}
+
+.mission-strip{background:var(--navy);color:white;padding:5rem 0;text-align:center;}
+.mission-strip h2{color:white;max-width:700px;margin:0 auto 1rem;font-size:clamp(1.6rem,3.5vw,2.5rem);}
+.mission-strip p{color:rgba(255,255,255,0.65);max-width:520px;margin:0 auto;font-size:1rem;}
+
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.value-card{padding:2rem;border:1px solid var(--gray-6);border-radius:var(--radius-xl);background:var(--white);transition:var(--transition);}
+.value-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);}
+.value-icon{font-size:1.75rem;margin-bottom:1rem;display:block;}
+.value-card h4{font-family:'Plus Jakarta Sans';font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:0.5rem;}
+.value-card p{font-size:0.88rem;color:var(--gray-3);}
+
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.team-card{padding:2rem;border:1px solid var(--gray-6);border-radius:var(--radius-xl);background:var(--white);text-align:center;transition:var(--transition);}
+.team-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);}
+.team-avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--navy));display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans';font-size:1.3rem;font-weight:800;color:white;margin:0 auto 1rem;}
+.team-name{font-family:'Plus Jakarta Sans';font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:0.15rem;}
+.team-role{font-size:0.8rem;color:var(--blue);font-weight:600;margin-bottom:0.75rem;}
+.team-bio{font-size:0.83rem;color:var(--gray-3);line-height:1.5;}
+
+.stat-band{background:var(--off-white);border-top:1px solid var(--gray-6);border-bottom:1px solid var(--gray-6);padding:3rem 0;}
+.stat-band-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center;}
+.stat-band-num{font-family:'Plus Jakarta Sans';font-size:2rem;font-weight:800;color:var(--blue);}
+.stat-band-label{font-size:0.8rem;color:var(--gray-4);font-weight:500;margin-top:0.25rem;}
+
+@media(max-width:900px){.origin-grid{grid-template-columns:1fr;gap:2.5rem;}.values-grid{grid-template-columns:1fr 1fr;}.team-grid{grid-template-columns:1fr 1fr;}.stat-band-grid{grid-template-columns:1fr 1fr;gap:1.5rem;}}
+@media(max-width:600px){.values-grid{grid-template-columns:1fr;}.team-grid{grid-template-columns:1fr;}.stat-band-grid{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><span class="nav-logo-dot"></span>VERA</a>
+    <ul class="nav-links">
+      <li><a href="how-it-works.html">How It Works</a></li>
+      <li><a href="for-businesses.html">For Businesses</a></li>
+      <li><a href="for-buyers.html">For Buyers</a></li>
+      <li><a href="trust-score.html">Trust Score</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="#" class="nav-signin">Sign In</a>
+      <a href="#" class="btn btn-primary btn-sm">Join VERA <span class="btn-icon">→</span></a>
+    </div>
+    <button class="nav-mobile-btn"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="about-hero">
+  <div class="container" style="position:relative;z-index:1">
+    <div class="eyebrow reveal">Our Story</div>
+    <h1 class="reveal" data-delay="1">We're building the trust layer<br>the business world was missing.</h1>
+    <p class="reveal" data-delay="2">Every year, $3.8 trillion in B2B contracts stall or fail because businesses can't quickly verify who they're dealing with. VERA exists to fix that.</p>
+  </div>
+</section>
+
+<!-- ORIGIN STORY -->
+<section class="section-pad">
+  <div class="container">
+    <div class="origin-grid">
+      <div class="reveal-left">
+        <div class="eyebrow">Origin</div>
+        <h2>The problem we saw firsthand.</h2>
+        <p style="color:var(--gray-3);margin:1rem 0 1.5rem">Businesses rely on a patchwork of LinkedIn profiles, word-of-mouth referrals, and Google searches to decide who to work with — and who to trust with hundreds of thousands of dollars. That's not a process. That's a prayer.</p>
+        <p style="color:var(--gray-3);margin-bottom:1.5rem">We saw companies walk away from ideal partnerships because they couldn't verify the other party fast enough. We saw agencies lose deals to competitors who happened to have a slicker website. We saw procurement teams spend weeks doing manual vendor due diligence that should take hours.</p>
+        <p style="color:var(--gray-3)">So we built what the business world has always needed: a verified, portable, tamper-evident trust profile that travels with every business everywhere they go.</p>
+      </div>
+      <div class="reveal-right">
+        <div class="origin-card">
+          <div class="origin-card-header">
+            <div class="nav-logo-dot"></div>
+            <div class="origin-card-title">VERA — How We Got Here</div>
+          </div>
+          <div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-line"></div>
+              <div class="timeline-content">
+                <div class="tl-date">Early 2023</div>
+                <div class="tl-text">Founding team experiences a $180,000 contract dispute with an unverified vendor. The vendor vanished. No recourse.</div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-line"></div>
+              <div class="timeline-content">
+                <div class="tl-date">Mid 2023</div>
+                <div class="tl-text">Interviewed 200+ businesses. 94% said trust verification was their #1 friction point in B2B deals.</div>
+              </div>
+            </div>
+            <div class="timeline-item gold">
+              <div class="timeline-dot"></div>
+              <div class="timeline-line"></div>
+              <div class="timeline-content">
+                <div class="tl-date">Late 2023</div>
+                <div class="tl-text">BTN (Business Trust Network) concept formed. First version of Trust Score algorithm designed and tested.</div>
+              </div>
+            </div>
+            <div class="timeline-item green">
+              <div class="timeline-dot"></div>
+              <div class="timeline-line"></div>
+              <div class="timeline-content">
+                <div class="tl-date">2024</div>
+                <div class="tl-text">VERA brand launched. Deal Rooms + escrow infrastructure built. Closed beta with 150 businesses.</div>
+              </div>
+            </div>
+            <div class="timeline-item green">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <div class="tl-date">2025 — Now</div>
+                <div class="tl-text">Public launch. Building the global standard for business trust.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAT BAND -->
+<div class="stat-band">
+  <div class="container">
+    <div class="stat-band-grid">
+      <div class="reveal">
+        <div class="stat-band-num">0</div>
+        <div class="stat-band-label">Businesses verified</div>
+      </div>
+      <div class="reveal" data-delay="1">
+        <div class="stat-band-num">$0</div>
+        <div class="stat-band-label">In secured transactions</div>
+      </div>
+      <div class="reveal" data-delay="2">
+        <div class="stat-band-num">0</div>
+        <div class="stat-band-label">Countries represented</div>
+      </div>
+      <div class="reveal" data-delay="3">
+        <div class="stat-band-num">—</div>
+        <div class="stat-band-label">Successful deal completion rate</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MISSION -->
+<section class="mission-strip">
+  <div class="container" style="position:relative;z-index:1">
+    <div class="eyebrow" style="justify-content:center;color:var(--blue)" >Our Mission</div>
+    <h2 class="reveal" data-delay="1">"We want VERA to be for businesses<br>what a credit score is for individuals —<br>a universal language for trust."</h2>
+    <p class="reveal" data-delay="2">Not a replacement for relationships. Not a substitute for due diligence. A foundation — so that the layer of trust that makes commerce possible is no longer invisible.</p>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="section-pad bg-off">
+  <div class="container">
+    <div class="section-header centered">
+      <div class="eyebrow reveal">What We Believe</div>
+      <h2 class="reveal" data-delay="1">Our values shape every decision.</h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card reveal" data-delay="1">
+        <span class="value-icon">🔍</span>
+        <h4>Verified truth over polished presentation</h4>
+        <p>A real deal completed, a real dispute resolved — these tell you more than a five-star self-description ever could. We verify behavior, not claims.</p>
+      </div>
+      <div class="value-card reveal" data-delay="2">
+        <span class="value-icon">⚖️</span>
+        <h4>Trust is built, not assigned</h4>
+        <p>Trust isn't something you can buy or fake. It accumulates through consistent behavior over time. VERA just makes it visible.</p>
+      </div>
+      <div class="value-card reveal" data-delay="3">
+        <span class="value-icon">🌍</span>
+        <h4>Global commerce, local nuance</h4>
+        <p>Every market has its own context. We build systems that understand cultural, regional, and industry differences — not one-size-fits-all ratings.</p>
+      </div>
+      <div class="value-card reveal" data-delay="1">
+        <span class="value-icon">🔒</span>
+        <h4>Privacy by design</h4>
+        <p>Businesses control what they share and with whom. Verification doesn't mean surveillance. Your data serves your reputation, not our business model.</p>
+      </div>
+      <div class="value-card reveal" data-delay="2">
+        <span class="value-icon">🤝</span>
+        <h4>Neutral and independent</h4>
+        <p>VERA doesn't favor buyers over sellers or large companies over small ones. Our only incentive is accurate verification — not who wins a deal.</p>
+      </div>
+      <div class="value-card reveal" data-delay="3">
+        <span class="value-icon">🚀</span>
+        <h4>Infrastructure, not a product</h4>
+        <p>We're building foundational trust infrastructure for the global economy. Like the internet, VERA should eventually be invisible — just there, working.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TEAM -->
+<section class="section-pad">
+  <div class="container">
+    <div class="section-header centered">
+      <div class="eyebrow reveal">The Team</div>
+      <h2 class="reveal" data-delay="1">Built by people who felt the problem.</h2>
+      <p style="color:var(--gray-3);max-width:500px;margin:0.5rem auto 0;font-size:0.95rem" class="reveal" data-delay="2">Our team has spent careers in payments, identity verification, enterprise procurement, and B2B platforms. We're not building VERA because it's a good market — we're building it because it's necessary.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal" data-delay="1">
+        <div class="team-avatar">SB</div>
+        <div class="team-name">Shivam Bhandari</div>
+        <div class="team-role">Founder & CEO</div>
+        <div class="team-bio">Started his entrepreneurial journey at 16. Built a business from the ground up and has since worked with both domestic and international clients — experiencing the trust gap in B2B commerce firsthand.</div>
+      </div>
+      <div class="team-card reveal" data-delay="2" style="opacity:0.45;pointer-events:none;">
+        <div class="team-avatar" style="background:var(--gray-6);color:var(--gray-4)">?</div>
+        <div class="team-name" style="color:var(--gray-4)">Coming Soon</div>
+        <div class="team-role" style="color:var(--gray-5)">Co-Founder</div>
+        <div class="team-bio" style="color:var(--gray-5)">We're building the team. If you think you belong here, reach out.</div>
+      </div>
+      <div class="team-card reveal" data-delay="3" style="opacity:0.45;pointer-events:none;">
+        <div class="team-avatar" style="background:var(--gray-6);color:var(--gray-4)">?</div>
+        <div class="team-name" style="color:var(--gray-4)">Coming Soon</div>
+        <div class="team-role" style="color:var(--gray-5)">Co-Founder</div>
+        <div class="team-bio" style="color:var(--gray-5)">We're building the team. If you think you belong here, reach out.</div>
+      </div>
+    </div>
+    <div class="reveal" data-delay="1" style="text-align:center;margin-top:3rem;padding:2rem;background:var(--off-white);border-radius:var(--radius-xl);border:1px solid var(--gray-6)">
+      <h4 style="font-family:'Plus Jakarta Sans';font-size:1.1rem;font-weight:700;color:var(--navy);margin-bottom:0.5rem">We're hiring.</h4>
+      <p style="font-size:0.9rem;color:var(--gray-3);margin-bottom:1.25rem">Building trust infrastructure for the global economy requires a world-class team. We're looking for engineers, data scientists, and BD leads who believe commerce works better when trust is visible.</p>
+      <a href="contact.html" class="btn btn-primary">View Open Roles <span class="btn-icon">→</span></a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section-pad bg-off">
+  <div class="container">
+    <div class="cta-banner reveal">
+      <h2>Ready to make your business<br>reputation work for you?</h2>
+      <p>Join thousands of businesses already building their verified trust layer on VERA.</p>
+      <div class="cta-banner-actions">
+        <a href="#" class="btn btn-primary btn-lg">Join VERA Free <span class="btn-icon">→</span></a>
+        <a href="contact.html" class="btn btn-secondary btn-lg" style="color:white;border-color:rgba(255,255,255,0.2);background:rgba(255,255,255,0.08)">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="logo"><span style="color:var(--blue)">●</span> VERA</div><p>The global trust layer for business.</p></div>
+      <div class="footer-col"><h5>Product</h5><ul><li><a href="how-it-works.html">How It Works</a></li><li><a href="trust-score.html">Trust Score</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
+      <div class="footer-col"><h5>Solutions</h5><ul><li><a href="for-businesses.html">For Businesses</a></li><li><a href="for-buyers.html">For Buyers</a></li></ul></div>
+      <div class="footer-col"><h5>Company</h5><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><div>© 2025 VERA Technologies.</div><div class="footer-legal"><a href="#">Privacy</a><a href="#">Terms</a></div></div>
+  </div>
+</footer>
+<script src="nav.js"></script>
+</body>
+</html>

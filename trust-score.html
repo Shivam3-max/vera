@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Trust Score — VERA</title>
+<link rel="stylesheet" href="style.css"/>
+<style>
+.ts-hero{padding:9rem 0 5rem;background:var(--navy);text-align:center;overflow:hidden;position:relative;}
+.ts-hero::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:800px;height:500px;background:radial-gradient(ellipse,rgba(0,87,255,0.18) 0%,transparent 70%);pointer-events:none;}
+.ts-hero .eyebrow{color:var(--blue-3);justify-content:center;}
+.ts-hero .eyebrow::before{background:var(--blue-3);}
+.ts-hero h1{color:var(--white);max-width:700px;margin:0 auto 1rem;}
+.ts-hero p{color:rgba(255,255,255,0.6);max-width:560px;margin:0 auto;font-size:1.1rem;}
+.ts-score-demo{display:inline-flex;align-items:center;gap:2rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:var(--radius-xl);padding:2rem 3rem;margin-top:3rem;}
+.ts-score-num{font-family:'Plus Jakarta Sans';font-size:5rem;font-weight:800;color:var(--gold-2);line-height:1;}
+.ts-score-divider{width:1px;height:60px;background:rgba(255,255,255,0.12);}
+.ts-score-meta{text-align:left;}
+.ts-score-label{font-size:0.75rem;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.25rem;}
+.ts-score-tier{font-family:'Plus Jakarta Sans';font-size:1.3rem;font-weight:700;color:var(--white);}
+.ts-score-sub{font-size:0.82rem;color:rgba(255,255,255,0.4);margin-top:0.2rem;}
+
+.factors-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;}
+.factor-card{padding:1.75rem;background:var(--white);border:1px solid var(--gray-6);border-radius:var(--radius-lg);transition:var(--transition);position:relative;overflow:hidden;}
+.factor-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;}
+.factor-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);}
+.factor-card h4{font-size:1rem;margin-bottom:0.4rem;}
+.factor-card p{font-size:0.85rem;}
+.factor-card .fc-weight{font-family:'Plus Jakarta Sans';font-size:1.5rem;font-weight:800;margin-bottom:0.5rem;}
+.factor-card .fc-source{font-size:0.72rem;font-weight:600;padding:0.2rem 0.65rem;border-radius:999px;display:inline-block;margin-top:0.75rem;}
+
+.range-section{background:var(--off-white);}
+.range-card{padding:1.75rem 2rem;background:var(--white);border:1px solid var(--gray-6);border-radius:var(--radius-lg);display:flex;align-items:center;gap:2rem;transition:var(--transition);}
+.range-card:hover{box-shadow:var(--shadow-md);border-color:var(--gray-5);}
+.range-score{font-family:'Plus Jakarta Sans';font-size:2rem;font-weight:800;min-width:120px;}
+.range-bar{flex:1;height:10px;border-radius:999px;}
+.range-tier{font-family:'Plus Jakarta Sans';font-size:1rem;font-weight:700;min-width:110px;}
+.range-desc{font-size:0.875rem;color:var(--gray-3);flex:2;}
+
+.integrity-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.integrity-card{padding:2rem;background:var(--white);border:1px solid var(--gray-6);border-radius:var(--radius-lg);text-align:center;transition:var(--transition);}
+.integrity-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);}
+.integrity-card .ic-icon{font-size:2rem;margin-bottom:1rem;display:block;}
+
+@media(max-width:900px){.factors-grid{grid-template-columns:1fr;gap:2rem;}.integrity-grid{grid-template-columns:1fr 1fr;}.ts-score-demo{flex-direction:column;gap:1rem;}.ts-score-divider{width:60px;height:1px;}}
+@media(max-width:600px){.integrity-grid{grid-template-columns:1fr;}.range-card{flex-direction:column;align-items:flex-start;gap:0.75rem;}}
+</style>
+</head>
+<body>
+<nav class="nav" style="background:rgba(11,20,38,0.92)">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo" style="color:var(--white)"><span class="nav-logo-dot"></span>VERA</a>
+    <ul class="nav-links">
+      <li><a href="how-it-works.html" style="color:rgba(255,255,255,0.65)">How It Works</a></li>
+      <li><a href="for-businesses.html" style="color:rgba(255,255,255,0.65)">For Businesses</a></li>
+      <li><a href="for-buyers.html" style="color:rgba(255,255,255,0.65)">For Buyers</a></li>
+      <li><a href="trust-score.html" class="active" style="color:var(--white)">Trust Score</a></li>
+      <li><a href="pricing.html" style="color:rgba(255,255,255,0.65)">Pricing</a></li>
+      <li><a href="about.html" style="color:rgba(255,255,255,0.65)">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="#" class="nav-signin" style="color:rgba(255,255,255,0.65)">Sign In</a>
+      <a href="pricing.html" class="btn btn-primary btn-sm">Join VERA <span class="btn-icon">→</span></a>
+    </div>
+    <button class="nav-mobile-btn"><span style="background:white"></span><span style="background:white"></span><span style="background:white"></span></button>
+  </div>
+</nav>
+
+<section class="ts-hero">
+  <div class="container">
+    <div class="eyebrow reveal">The Trust Score</div>
+    <h1 class="reveal" data-delay="1">A number that actually<br>means something.</h1>
+    <p class="reveal" data-delay="2">The VERA Trust Score is calculated entirely from verified economic activity — real transactions confirmed by both parties. Not surveys. Not self-reporting. Not reviews that can be purchased.</p>
+    <div class="ts-score-demo reveal" data-delay="3">
+      <div class="ts-score-num" data-target="924" data-suffix="">0</div>
+      <div class="ts-score-divider"></div>
+      <div class="ts-score-meta">
+        <div class="ts-score-label">Trust Score</div>
+        <div class="ts-score-tier">Elite</div>
+        <div class="ts-score-sub">Top 3% globally · 384 verified transactions</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE SIX FACTORS -->
+<section class="section-pad">
+  <div class="container">
+    <div class="section-header centered">
+      <div class="eyebrow reveal">Score Composition</div>
+      <h2 class="reveal" data-delay="1">Six factors. All verified.<br>Zero self-reporting.</h2>
+      <p class="sub reveal" data-delay="2">Every input into your Trust Score comes from a verified, third-party confirmed source. The score reflects who you actually are as a business partner — not who you say you are.</p>
+    </div>
+    <div class="factors-grid">
+      <div>
+        <div class="factor-bars reveal" id="factor-bars">
+          <div class="factor-bar">
+            <div class="factor-bar-header">
+              <span class="factor-bar-label"><span class="factor-bar-dot" style="background:#0057FF"></span>Delivery Reliability</span>
+              <span class="factor-bar-pct">30%</span>
+            </div>
+            <div class="factor-bar-track"><div class="factor-bar-fill" style="background:#0057FF" data-width="30"></div></div>
+          </div>
+          <div class="factor-bar">
+            <div class="factor-bar-header">
+              <span class="factor-bar-label"><span class="factor-bar-dot" style="background:#E8A000"></span>Client Satisfaction</span>
+              <span class="factor-bar-pct">20%</span>
+            </div>
+            <div class="factor-bar-track"><div class="factor-bar-fill" style="background:#E8A000" data-width="20"></div></div>
+          </div>
+          <div class="factor-bar">
+            <div class="factor-bar-header">
+              <span class="factor-bar-label"><span class="factor-bar-dot" style="background:#059669"></span>Repeat Business</span>
+              <span class="factor-bar-pct">20%</span>
+            </div>
+            <div class="factor-bar-track"><div class="factor-bar-fill" style="background:#059669" data-width="20"></div></div>
+          </div>
+          <div class="factor-bar">
+            <div class="factor-bar-header">
+              <span class="factor-bar-label"><span class="factor-bar-dot" style="background:#7C3AED"></span>Payment Reliability</span>
+              <span class="factor-bar-pct">15%</span>
+            </div>
+            <div class="factor-bar-track"><div class="factor-bar-fill" style="background:#7C3AED" data-width="15"></div></div>
+          </div>
+          <div class="factor-bar">
+            <div class="factor-bar-header">
+              <span class="factor-bar-label"><span class="factor-bar-dot" style="background:#EA580C"></span>Dispute Rate</span>
+              <span class="factor-bar-pct">10%</span>
+            </div>
+            <div class="factor-bar-track"><div class="factor-bar-fill" style="background:#EA580C" data-width="10"></div></div>
+          </div>
+          <div class="factor-bar">
+            <div class="factor-bar-header">
+              <span class="factor-bar-label"><span class="factor-bar-dot" style="background:#64748B"></span>Verification Strength</span>
+              <span class="factor-bar-pct">5%</span>
+            </div>
+            <div class="factor-bar-track"><div class="factor-bar-fill" style="background:#64748B" data-width="5"></div></div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1rem">
+        <div class="factor-card reveal" data-delay="1" style="border-left-color:#0057FF">
+          <div class="fc-weight" style="color:#0057FF">30%</div>
+          <h4>Delivery Reliability</h4>
+          <p>Did they deliver what they promised, on time? Calculated from milestone completion rates across all verified Deal Rooms. The single strongest predictor of future performance.</p>
+          <span class="fc-source" style="background:var(--blue-light);color:var(--blue)">Source: Milestone tracking</span>
+        </div>
+        <div class="factor-card reveal" data-delay="2" style="border-left-color:#E8A000">
+          <div class="fc-weight" style="color:#E8A000">20%</div>
+          <h4>Client Satisfaction</h4>
+          <p>Verified reviews linked to actual completed transactions — not standalone ratings anyone can submit. Each review is confirmed by the client after project completion.</p>
+          <span class="fc-source" style="background:var(--gold-light);color:var(--gold)">Source: Post-deal reviews</span>
+        </div>
+        <div class="factor-card reveal" data-delay="3" style="border-left-color:#059669">
+          <div class="fc-weight" style="color:#059669">20%</div>
+          <h4>Repeat Business Rate</h4>
+          <p>Clients coming back is the most honest signal of trust. You don't rehire someone who burned you. This metric reflects the percentage of clients who transacted with you more than once.</p>
+          <span class="fc-source" style="background:var(--green-light);color:var(--green)">Source: Verified relationships</span>
+        </div>
+        <div class="factor-card reveal" data-delay="4" style="border-left-color:#7C3AED">
+          <div class="fc-weight" style="color:#7C3AED">15%</div>
+          <h4>Payment Reliability</h4>
+          <p>How consistently you meet your financial commitments — to clients (refunds, adjustments) and as a buyer (paying subcontractors and vendors). Verified from escrow transaction records.</p>
+          <span class="fc-source" style="background:#F5F3FF;color:#7C3AED">Source: Escrow records</span>
+        </div>
+        <div class="factor-card reveal" data-delay="5" style="border-left-color:#EA580C">
+          <div class="fc-weight" style="color:#EA580C">10%</div>
+          <h4>Dispute Rate</h4>
+          <p>Lower dispute rates signal clear communication, fair dealing, and professional delivery. One dispute in 384 projects barely moves the needle. Consistent disputes signal a pattern.</p>
+          <span class="fc-source" style="background:#FFF7ED;color:#EA580C">Source: Deal Room disputes</span>
+        </div>
+        <div class="factor-card reveal" data-delay="6" style="border-left-color:#64748B">
+          <div class="fc-weight" style="color:#64748B">5%</div>
+          <h4>Verification Strength</h4>
+          <p>Completeness and strength of your business identity verification — legal entity, domain, tax registration, credentials, and ownership structure. More verification = higher baseline credibility.</p>
+          <span class="fc-source" style="background:var(--gray-7);color:var(--gray-3)">Source: Identity verification</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SCORE RANGES -->
+<section class="section-pad range-section">
+  <div class="container">
+    <div class="section-header centered">
+      <div class="eyebrow reveal">Score Ranges</div>
+      <h2 class="reveal" data-delay="1">What does your score mean?</h2>
+      <p class="sub reveal" data-delay="2">VERA scores range from 0 to 1000. Here's what each tier means in practical terms for how clients and buyers perceive your business.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1rem;max-width:900px;margin:0 auto">
+      <div class="range-card reveal" data-delay="1">
+        <div class="range-score" style="color:#E8A000">900–1000</div>
+        <div class="range-bar" style="background:linear-gradient(90deg,#E8A000,#F5B830)"></div>
+        <div class="range-tier" style="color:#E8A000">Elite</div>
+        <div class="range-desc">Top 5% globally. Exceptional track record. Clients choose you over competitors on score alone. Unlocks premium financing and enterprise procurement.</div>
+      </div>
+      <div class="range-card reveal" data-delay="2">
+        <div class="range-score" style="color:#059669">800–899</div>
+        <div class="range-bar" style="background:linear-gradient(90deg,#059669,#34d399);width:80%"></div>
+        <div class="range-tier" style="color:#059669">Excellent</div>
+        <div class="range-desc">Highly reliable. Strong first choice for most procurement decisions. Significantly reduces due diligence time for buyers.</div>
+      </div>
+      <div class="range-card reveal" data-delay="3">
+        <div class="range-score" style="color:#0057FF">700–799</div>
+        <div class="range-bar" style="background:linear-gradient(90deg,#0057FF,#60a5fa);width:70%"></div>
+        <div class="range-tier" style="color:#0057FF">Good</div>
+        <div class="range-desc">Solid business with good fundamentals. Competitive in most procurement decisions. Buyers feel confident proceeding.</div>
+      </div>
+      <div class="range-card reveal" data-delay="4">
+        <div class="range-score" style="color:#7C3AED">600–699</div>
+        <div class="range-bar" style="background:linear-gradient(90deg,#7C3AED,#a78bfa);width:60%"></div>
+        <div class="range-tier" style="color:#7C3AED">Developing</div>
+        <div class="range-desc">Newer business or limited transaction history on VERA. Score will grow quickly with completed deals. Buyers may ask additional questions.</div>
+      </div>
+      <div class="range-card reveal" data-delay="5">
+        <div class="range-score" style="color:var(--gray-4)">Below 600</div>
+        <div class="range-bar" style="background:var(--gray-6);width:50%"></div>
+        <div class="range-tier" style="color:var(--gray-4)">Building</div>
+        <div class="range-desc">Early stage with minimal verified history, or business has had performance issues. Focus on completing deals consistently to improve rapidly.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- INTEGRITY -->
+<section class="section-pad">
+  <div class="container">
+    <div class="section-header centered">
+      <div class="eyebrow reveal">Score Integrity</div>
+      <h2 class="reveal" data-delay="1">The score can't be gamed.<br>That's the point.</h2>
+      <p class="sub reveal" data-delay="2">Unlike reviews, portfolios, or testimonials — VERA scores are built from data that requires real business activity to generate.</p>
+    </div>
+    <div class="integrity-grid">
+      <div class="integrity-card reveal" data-delay="1">
+        <span class="ic-icon">🔒</span>
+        <h4>Escrow-Verified Data</h4>
+        <p style="font-size:0.875rem;margin-top:0.5rem">Every transaction that feeds your score passed through VERA's escrow system — confirmed by both buyer and seller independently.</p>
+      </div>
+      <div class="integrity-card reveal" data-delay="2">
+        <span class="ic-icon">🤝</span>
+        <h4>Mutual Confirmation</h4>
+        <p style="font-size:0.875rem;margin-top:0.5rem">No transaction becomes part of your score until both parties have confirmed it. One-sided claims don't count.</p>
+      </div>
+      <div class="integrity-card reveal" data-delay="3">
+        <span class="ic-icon">🕐</span>
+        <h4>Real-Time Updates</h4>
+        <p style="font-size:0.875rem;margin-top:0.5rem">Your score recalculates after every completed deal. It reflects your most recent performance — not just your best years.</p>
+      </div>
+      <div class="integrity-card reveal" data-delay="4">
+        <span class="ic-icon">📊</span>
+        <h4>Volume-Weighted</h4>
+        <p style="font-size:0.875rem;margin-top:0.5rem">10 transactions carry more statistical weight than 2. Your score becomes more accurate and more stable as your verified history grows.</p>
+      </div>
+      <div class="integrity-card reveal" data-delay="5">
+        <span class="ic-icon">⚖️</span>
+        <h4>Dispute-Adjusted</h4>
+        <p style="font-size:0.875rem;margin-top:0.5rem">Disputes are investigated by VERA before they affect scores. One unfair dispute from a bad-faith buyer doesn't damage a strong track record.</p>
+      </div>
+      <div class="integrity-card reveal" data-delay="6">
+        <span class="ic-icon">📅</span>
+        <h4>Recency-Weighted</h4>
+        <p style="font-size:0.875rem;margin-top:0.5rem">Recent performance matters more than old history. A company that has improved its operations sees that improvement reflected quickly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FAQ -->
+<section class="section-pad bg-off">
+  <div class="container container-sm">
+    <div class="section-header centered">
+      <div class="eyebrow reveal">FAQ</div>
+      <h2 class="reveal" data-delay="1">Common questions about the score.</h2>
+    </div>
+    <div class="reveal" data-delay="1">
+      <div class="faq-item">
+        <button class="faq-question">Can I game the Trust Score? <span class="faq-chevron">▾</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">No. Every data point feeding your score comes from escrow-backed transactions confirmed by both parties. You cannot manufacture a history of 384 completed projects with 97% on-time delivery — that requires 384 real clients, real deliveries, and real approvals. The data is the moat.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">What if I get an unfair dispute? <span class="faq-chevron">▾</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">VERA investigates all disputes before they affect your score. A single unfair dispute from a bad-faith buyer, resolved in your favour, has zero impact on your score. Only confirmed, unresolved disputes affect your dispute rate — and even then, one dispute in 384 projects is a 0.3% rate, which barely moves the needle.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">How long does it take to build a meaningful score? <span class="faq-chevron">▾</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Your first 10 verified transactions establish a meaningful baseline score. At 50 verified transactions, your score is statistically robust. At 100+, you're in the top tier of the network. For most active agencies or consultants running 2–3 projects per month, a strong score builds within 6–12 months.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Is my Trust Score public? <span class="faq-chevron">▾</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Yes — your Trust Score and profile are public by default. This is your credential, not a private record. You share it with prospects to build confidence. You can choose to make certain transaction details private while keeping your overall score and summary stats public.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">What happens to my score if I'm new to VERA but have years of business history? <span class="faq-chevron">▾</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">New VERA members start in the Developing tier. However, VERA offers a Historical Verification program — where you can submit past contracts, invoices, and client confirmations for manual review. Verified historical data can establish an initial score above the baseline for businesses with a strong existing track record.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Do buyers also get a Trust Score? <span class="faq-chevron">▾</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Yes. VERA scores both sides of every transaction. Buyers are scored on payment reliability, milestone approval speed, fair dispute rate, and repeat vendor usage. A high Buyer Score makes verified businesses more willing to work with you and may unlock priority service and lower escrow fees.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">How does VERA handle international transactions and currencies? <span class="faq-chevron">▾</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">VERA Deal Rooms support 30+ currencies with real-time conversion. Escrow is held in the deal currency and released in the seller's preferred currency. Transaction values are normalised to USD for Trust Score calculations to ensure consistent weighting across markets.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section-pad">
+  <div class="container">
+    <div class="cta-banner reveal">
+      <h2>Your next transaction could be<br>the start of your Trust Score.</h2>
+      <p>Join VERA free. Run your next project through a Deal Room. Watch your verified reputation begin.</p>
+      <div class="cta-banner-actions">
+        <a href="pricing.html" class="btn btn-primary btn-lg">Join VERA Free <span class="btn-icon">→</span></a>
+        <a href="how-it-works.html" class="btn btn-secondary btn-lg" style="color:white;border-color:rgba(255,255,255,0.2);background:rgba(255,255,255,0.08)">See How It Works</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="logo"><span style="color:var(--blue)">●</span> VERA</div><p>The global trust layer for business.</p></div>
+      <div class="footer-col"><h5>Product</h5><ul><li><a href="how-it-works.html">How It Works</a></li><li><a href="trust-score.html">Trust Score</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
+      <div class="footer-col"><h5>Solutions</h5><ul><li><a href="for-businesses.html">For Businesses</a></li><li><a href="for-buyers.html">For Buyers</a></li></ul></div>
+      <div class="footer-col"><h5>Company</h5><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><div>© 2025 VERA Technologies.</div><div class="footer-legal"><a href="#">Privacy</a><a href="#">Terms</a></div></div>
+  </div>
+</footer>
+<script src="nav.js"></script>
+</body>
+</html>

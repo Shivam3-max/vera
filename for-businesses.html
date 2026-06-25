@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>For Businesses — VERA</title>
+<link rel="stylesheet" href="style.css"/>
+<style>
+.biz-hero { padding:9rem 0 5rem; background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%); overflow:hidden; position:relative; }
+.biz-hero::before { content:''; position:absolute; top:-200px; right:-200px; width:600px; height:600px; background:radial-gradient(circle,rgba(0,87,255,0.15) 0%,transparent 70%); pointer-events:none; }
+.biz-hero .eyebrow { color:var(--blue-3); }
+.biz-hero .eyebrow::before { background:var(--blue-3); }
+.biz-hero h1 { color:var(--white); max-width:750px; }
+.biz-hero h1 .hl { color:var(--gold-2); }
+.biz-hero .hero-sub { color:rgba(255,255,255,0.65); max-width:580px; }
+.biz-hero-grid { display:grid; grid-template-columns:1.1fr 1fr; gap:4rem; align-items:center; }
+
+.pain-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; }
+.pain-card { padding:1.75rem; background:var(--white); border:1px solid var(--gray-6); border-radius:var(--radius-lg); border-left:3px solid var(--red); transition:var(--transition); }
+.pain-card:hover { box-shadow:var(--shadow-md); transform:translateX(4px); }
+.pain-card .pc-icon { font-size:1.5rem; margin-bottom:0.75rem; display:block; }
+.pain-card h4 { margin-bottom:0.5rem; color:var(--navy); }
+.pain-card p { font-size:0.875rem; }
+
+.ba-table { width:100%; border-collapse:collapse; }
+.ba-table thead th { padding:0.75rem 1.25rem; font-family:'Plus Jakarta Sans'; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; }
+.ba-table thead th:nth-child(1) { color:var(--gray-4); text-align:left; }
+.ba-table thead th:nth-child(2) { color:var(--red); background:var(--red-light); border-radius:8px 8px 0 0; }
+.ba-table thead th:nth-child(3) { color:var(--blue); background:var(--blue-light); border-radius:8px 8px 0 0; }
+.ba-table tbody td { padding:0.85rem 1.25rem; border-bottom:1px solid var(--gray-7); font-size:0.875rem; color:var(--gray-2); }
+.ba-table tbody td:nth-child(1) { font-weight:500; color:var(--navy); }
+.ba-table tbody td:nth-child(2) { background:rgba(254,242,242,0.5); text-align:center; color:var(--gray-3); }
+.ba-table tbody td:nth-child(3) { background:rgba(235,242,255,0.5); text-align:center; font-weight:500; color:var(--navy); }
+.ba-table tbody tr:last-child td { border-bottom:none; }
+
+.profile-breakdown { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
+.pb-item { padding:1.5rem; background:var(--white); border:1px solid var(--gray-6); border-radius:var(--radius-md); transition:var(--transition); }
+.pb-item:hover { border-color:var(--blue-light-2); box-shadow:var(--shadow-md); }
+.pb-item .pb-icon { font-size:1.5rem; margin-bottom:0.75rem; display:block; }
+.pb-item h4 { font-size:0.95rem; margin-bottom:0.4rem; }
+.pb-item p { font-size:0.82rem; }
+.pb-item .pb-source { margin-top:0.75rem; font-size:0.72rem; font-weight:600; color:var(--blue); background:var(--blue-light); padding:0.2rem 0.65rem; border-radius:999px; display:inline-block; }
+
+.journey-steps { display:flex; flex-direction:column; gap:0; max-width:700px; margin:0 auto; }
+.journey-step { display:flex; gap:2rem; padding:2rem 0; position:relative; }
+.journey-step:not(:last-child)::after { content:''; position:absolute; left:23px; top:72px; bottom:0; width:2px; background:linear-gradient(180deg,var(--blue-light-2),transparent); }
+.journey-step-left { display:flex; flex-direction:column; align-items:center; flex-shrink:0; }
+.journey-num { width:48px; height:48px; border-radius:50%; background:var(--blue); color:var(--white); font-family:'Plus Jakarta Sans'; font-weight:800; font-size:1rem; display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow-blue); }
+.journey-step-body { flex:1; padding-top:0.6rem; }
+.journey-step-body h3 { font-size:1.2rem; margin-bottom:0.5rem; }
+.journey-step-body p { font-size:0.9rem; margin-bottom:0.75rem; }
+.journey-tag { display:inline-flex; align-items:center; gap:0.35rem; font-size:0.78rem; font-weight:600; color:var(--blue); background:var(--blue-light); padding:0.25rem 0.75rem; border-radius:999px; }
+
+@media(max-width:900px){ .biz-hero-grid,.pain-grid,.profile-breakdown { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><span class="nav-logo-dot"></span>VERA</a>
+    <ul class="nav-links">
+      <li><a href="how-it-works.html">How It Works</a></li>
+      <li><a href="for-businesses.html" class="active">For Businesses</a></li>
+      <li><a href="for-buyers.html">For Buyers</a></li>
+      <li><a href="trust-score.html">Trust Score</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="#" class="nav-signin" style="color:rgba(255,255,255,0.7)">Sign In</a>
+      <a href="pricing.html" class="btn btn-primary btn-sm">Get Verified <span class="btn-icon">→</span></a>
+    </div>
+    <button class="nav-mobile-btn"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="biz-hero">
+  <div class="container">
+    <div class="biz-hero-grid">
+      <div>
+        <div class="eyebrow reveal">For Businesses</div>
+        <h1 class="reveal" data-delay="1">Stop losing deals to businesses<br>you're <span class="hl">better than.</span></h1>
+        <p class="hero-sub reveal" data-delay="2">Your work speaks for itself — but only to clients who already know you. VERA makes your verified track record visible to every client you've never met, in every country you want to work in.</p>
+        <div class="hero-ctas reveal" data-delay="3">
+          <a href="pricing.html" class="btn btn-primary btn-lg">Get Your Business Verified <span class="btn-icon">→</span></a>
+          <a href="how-it-works.html" class="btn btn-ghost btn-lg" style="color:rgba(255,255,255,0.8);border-color:rgba(255,255,255,0.2)">See How It Works</a>
+        </div>
+        <p class="hero-note reveal" data-delay="4" style="color:rgba(255,255,255,0.4)">Free to start. No credit card required.</p>
+      </div>
+      <div class="reveal-right" style="display:flex;justify-content:center">
+        <div class="passport-card">
+          <div class="passport-header">
+            <div class="passport-brand"><span style="color:var(--blue)">●</span> VERA Trust Passport</div>
+            <div class="passport-verified">✓ Verified</div>
+          </div>
+          <div class="passport-company">
+            <h3>Your Business Name</h3>
+            <p>🌏 Your Location · Your Industry</p>
+          </div>
+          <div class="passport-score-block">
+            <div class="passport-score-num" style="-webkit-text-fill-color:var(--gold-2)">924</div>
+            <div class="passport-score-meta">
+              <div class="passport-score-label">Global Trust Score</div>
+              <div class="passport-score-bar"><div class="passport-score-bar-fill" style="width:92.4%"></div></div>
+              <div class="passport-score-range">Top 3% globally · Elite</div>
+            </div>
+          </div>
+          <div class="passport-stats">
+            <div class="passport-stat"><span class="val">384</span><span class="lbl">Projects</span></div>
+            <div class="passport-stat"><span class="val">91</span><span class="lbl">Clients</span></div>
+            <div class="passport-stat"><span class="val">14</span><span class="lbl">Countries</span></div>
+            <div class="passport-stat"><span class="val">97%</span><span class="lbl">On-Time</span></div>
+            <div class="passport-stat"><span class="val">68%</span><span class="lbl">Repeat</span></div>
+            <div class="passport-stat"><span class="val" style="color:var(--green)">1</span><span class="lbl">Disputes</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAIN POINTS -->
+<section class="section-pad">
+  <div class="container">
+    <div class="section-header centered">
+      <div class="eyebrow reveal">Sound Familiar?</div>
+      <h2 class="reveal" data-delay="1">The problems every great business faces<br>that has nothing to do with quality.</h2>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-card reveal" data-delay="1">
+        <span class="pc-icon">😤</span>
+        <h4>Losing deals on paper</h4>
+        <p>Your portfolio looks identical to your competitors'. The client has no way to know you deliver 97% on time and they deliver 60%. You lose the deal.</p>
+      </div>
+      <div class="pain-card reveal" data-delay="2">
+        <span class="pc-icon">🌍</span>
+        <h4>Can't break into international clients</h4>
+        <p>US and European companies won't take a chance on an agency in another country they've never heard of — no matter how good your work is. Trust is missing.</p>
+      </div>
+      <div class="pain-card reveal" data-delay="3">
+        <span class="pc-icon">⏳</span>
+        <h4>Every new client starts from zero</h4>
+        <p>New reference checks. Same documents. Same questions. You've answered them a hundred times for a hundred clients. VERA answers them once, forever.</p>
+      </div>
+      <div class="pain-card reveal" data-delay="4">
+        <span class="pc-icon">💸</span>
+        <h4>Chasing invoices and late payments</h4>
+        <p>You finish the work, send the invoice, and wait. Sometimes 30 days. Sometimes 60. Sometimes never. You need a system that protects you — not hope.</p>
+      </div>
+      <div class="pain-card reveal" data-delay="1">
+        <span class="pc-icon">🏆</span>
+        <h4>Repeat business goes invisible</h4>
+        <p>68% of your clients come back. That's the single strongest trust signal in business. Nobody outside your existing network can see it. Until VERA.</p>
+      </div>
+      <div class="pain-card reveal" data-delay="2">
+        <span class="pc-icon">🏦</span>
+        <h4>Can't access business financing</h4>
+        <p>Banks want collateral. You have a track record. Without a standardized way to present it, your revenue history stays invisible to lenders and investors.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- BEFORE / AFTER -->
+<section class="section-pad bg-off">
+  <div class="container">
+    <div class="section-header centered">
+      <div class="eyebrow reveal">The Difference</div>
+      <h2 class="reveal" data-delay="1">Before and after VERA.</h2>
+    </div>
+    <div style="background:var(--white);border:1px solid var(--gray-6);border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow-md)" class="reveal">
+      <table class="ba-table">
+        <thead>
+          <tr><th>Situation</th><th>❌ Without VERA</th><th>✦ With VERA</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>New international client</td><td>Weeks of due diligence, reference calls, uncertainty</td><td>Share your VERA profile — decision made in minutes</td></tr>
+          <tr><td>Cross-border pitch</td><td>You're a stranger. No way to prove your track record</td><td>Your 384 verified projects do the talking before you speak</td></tr>
+          <tr><td>Payment collection</td><td>Invoice sent. Then wait. Chase. Follow up. Dispute.</td><td>Milestone approved. Funds released instantly from escrow.</td></tr>
+          <tr><td>Repeat client rate</td><td>Invisible. Nobody outside your network can see it</td><td>Displayed, verified, and weighted in your Trust Score</td></tr>
+          <tr><td>Client due diligence on you</td><td>Same reference calls, same docs — every time</td><td>VERA profile answers every question automatically</td></tr>
+          <tr><td>Competing for a deal</td><td>Competing on website quality and who gives a better pitch</td><td>Competing on verified delivery performance and real outcomes</td></tr>
+          <tr><td>Business financing</td><td>No standardized way to present your track record to banks</td><td>VERA Trust Score is a credible, verifiable performance record</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHAT YOUR PROFILE INCLUDES -->
+<section class="section-pad">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow reveal">Your VERA Profile</div>
+      <h2 class="reveal" data-delay="1">Everything a client needs to trust you.<br>All in one verified place.</h2>
+      <p class="sub reveal" data-delay="2">Every data point on your profile comes from a verified source — not from what you write about yourself.</p>
+    </div>
+    <div class="profile-breakdown">
+      <div class="pb-item reveal" data-delay="1">
+        <span class="pb-icon">🪪</span>
+        <h4>Verified Business Identity</h4>
+        <p>Legal entity, company registration, domain ownership, tax records, and ownership structure — all confirmed from authoritative sources.</p>
+        <span class="pb-source">Source: Government Registries</span>
+      </div>
+      <div class="pb-item reveal" data-delay="2">
+        <span class="pb-icon">📋</span>
+        <h4>Transaction History</h4>
+        <p>Number of completed projects, total value transacted, industries served, and countries worked in — sourced from actual Deal Room completions.</p>
+        <span class="pb-source">Source: VERA Deal Rooms</span>
+      </div>
+      <div class="pb-item reveal" data-delay="3">
+        <span class="pb-icon">⏱️</span>
+        <h4>Delivery Performance</h4>
+        <p>On-time delivery rate, milestone completion rate, average project duration — calculated across every deal ever completed on VERA.</p>
+        <span class="pb-source">Source: Milestone Tracking</span>
+      </div>
+      <div class="pb-item reveal" data-delay="4">
+        <span class="pb-icon">⭐</span>
+        <h4>Verified Client Reviews</h4>
+        <p>Every review on VERA is linked to a real, completed transaction. No anonymous reviews. No unverified ratings. Real clients, real projects.</p>
+        <span class="pb-source">Source: Post-Deal Reviews</span>
+      </div>
+      <div class="pb-item reveal" data-delay="1">
+        <span class="pb-icon">💳</span>
+        <h4>Payment Behavior</h4>
+        <p>How consistently you meet your financial obligations — to clients and subcontractors. Payment reliability is one of the strongest trust signals.</p>
+        <span class="pb-source">Source: Escrow Records</span>
+      </div>
+      <div class="pb-item reveal" data-delay="2">
+        <span class="pb-icon">🔄</span>
+        <h4>Repeat Business Rate</h4>
+        <p>The percentage of clients who came back for another project. Nobody rehires someone who burned them. This number tells the real story.</p>
+        <span class="pb-source">Source: Verified Relationships</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- DEAL ROOMS FOR SELLERS -->
+<section class="section-pad bg-off">
+  <div class="container">
+    <div class="section-header centered">
+      <div class="eyebrow reveal">VERA Deal Rooms</div>
+      <h2 class="reveal" data-delay="1">Get paid on time. Every time.</h2>
+      <p class="sub reveal" data-delay="2">Every project you run through VERA is protected by structured milestones and escrow-backed payments. No more chasing invoices. No more payment risk.</p>
+    </div>
+    <div class="grid-3 reveal" data-delay="1">
+      <div class="card">
+        <div class="feat-icon feat-icon-blue">💰</div>
+        <h4>Escrow-Backed Security</h4>
+        <p style="margin-top:0.5rem;font-size:0.875rem">Before work begins, the client deposits the full project amount into VERA-held escrow. You start knowing you'll get paid.</p>
+      </div>
+      <div class="card">
+        <div class="feat-icon feat-icon-green">⚡</div>
+        <h4>Instant Milestone Payments</h4>
+        <p style="margin-top:0.5rem;font-size:0.875rem">When a client approves your milestone, funds hit your account instantly. No 30-day payment terms. No banking delays.</p>
+      </div>
+      <div class="card">
+        <div class="feat-icon feat-icon-gold">📈</div>
+        <h4>Builds Your Trust Score</h4>
+        <p style="margin-top:0.5rem;font-size:0.875rem">Every completed Deal Room updates your Trust Score automatically. Your track record grows with every project.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- JOURNEY -->
+<section class="section-pad">
+  <div class="container">
+    <div class="section-header centered">
+      <div class="eyebrow reveal">Your Journey on VERA</div>
+      <h2 class="reveal" data-delay="1">From zero to globally trusted.</h2>
+    </div>
+    <div class="journey-steps reveal" data-delay="1">
+      <div class="journey-step">
+        <div class="journey-step-left"><div class="journey-num">1</div></div>
+        <div class="journey-step-body">
+          <h3>Join and verify your business</h3>
+          <p>Takes about 20 minutes. Submit your registration documents, verify your domain, confirm your tax ID. Done once — valid everywhere, forever.</p>
+          <span class="journey-tag">🕐 ~20 minutes</span>
+        </div>
+      </div>
+      <div class="journey-step">
+        <div class="journey-step-left"><div class="journey-num">2</div></div>
+        <div class="journey-step-body">
+          <h3>Share your Trust Passport with prospects</h3>
+          <p>You now have a verified profile. Include your VERA link in your next proposal. Let verified business identity start the relationship with credibility.</p>
+          <span class="journey-tag">✦ Immediate impact</span>
+        </div>
+      </div>
+      <div class="journey-step">
+        <div class="journey-step-left"><div class="journey-num">3</div></div>
+        <div class="journey-step-body">
+          <h3>Run your first project through a Deal Room</h3>
+          <p>Agree on milestones. Client funds escrow. Deliver. Get paid instantly on approval. Your first verified transaction creates real trust data.</p>
+          <span class="journey-tag">🔒 Fully protected</span>
+        </div>
+      </div>
+      <div class="journey-step">
+        <div class="journey-step-left"><div class="journey-num">4</div></div>
+        <div class="journey-step-body">
+          <h3>Watch your Trust Score build</h3>
+          <p>After 10 completed deals, you have a meaningful, verified trust record. After 50, you're in the top percentile. Your reputation compounds with every project.</p>
+          <span class="journey-tag">📈 Compounds over time</span>
+        </div>
+      </div>
+      <div class="journey-step">
+        <div class="journey-step-left"><div class="journey-num">5</div></div>
+        <div class="journey-step-body">
+          <h3>Win clients you couldn't reach before</h3>
+          <p>US clients. European brands. Enterprise procurement teams. A Trust Score of 900+ opens doors that were closed before because you couldn't prove your reliability at scale.</p>
+          <span class="journey-tag">🌍 Global reach</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section-pad">
+  <div class="container">
+    <div class="cta-banner reveal">
+      <h2>The best time to build your reputation<br>was your first transaction.<br>The second best time is now.</h2>
+      <p>Join VERA free. Start verifying your business identity today and run your next project through a protected Deal Room.</p>
+      <div class="cta-banner-actions">
+        <a href="pricing.html" class="btn btn-primary btn-lg">Get Your Business Verified <span class="btn-icon">→</span></a>
+        <a href="how-it-works.html" class="btn btn-secondary btn-lg" style="color:white;border-color:rgba(255,255,255,0.2);background:rgba(255,255,255,0.08)">See How It Works</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="logo"><span style="color:var(--blue)">●</span> VERA</div><p>The global trust layer for business.</p></div>
+      <div class="footer-col"><h5>Product</h5><ul><li><a href="how-it-works.html">How It Works</a></li><li><a href="trust-score.html">Trust Score</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
+      <div class="footer-col"><h5>Solutions</h5><ul><li><a href="for-businesses.html">For Businesses</a></li><li><a href="for-buyers.html">For Buyers</a></li></ul></div>
+      <div class="footer-col"><h5>Company</h5><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><div>© 2025 VERA Technologies.</div><div class="footer-legal"><a href="#">Privacy</a><a href="#">Terms</a></div></div>
+  </div>
+</footer>
+<script src="nav.js"></script>
+</body>
+</html>
